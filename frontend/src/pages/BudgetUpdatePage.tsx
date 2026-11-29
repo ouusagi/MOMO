@@ -14,6 +14,7 @@ const BudgetUpdatePage = () => {
     const { data: UserData, isLoading, error } = useGetUser()
     const { mutate: updateBudget } = useUpdateBudGet()
     const [budget, setBudget] = useState("")
+    const [isBudgetFocused, setIsBudgetFocused] = useState(false)
 
     // 예산 입력
     const handleBudgetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,9 +91,19 @@ const BudgetUpdatePage = () => {
                     <div className="relative flex items-center">
                         <span className="absolute left-4 text-[#3D2C2C] text-xl font-bold">{t('myPage.currency')}</span>
 
-                    <input id="budget" type="text" inputMode="numeric" value={budget ? Number(budget).toLocaleString() : ""} autoComplete="off" onChange={handleBudgetChange}
-                        placeholder={UserData.budget.toLocaleString()}
-                        className="w-full py-4 pl-9 pr-12 rounded-2xl border-2 border-[#E8D5D1] bg-white bg-opacity-50 text-[#3D2C2C] font-bold outline-none 
+                    <input id="budget" 
+                           type="text" 
+                           inputMode="numeric" 
+                           value={isBudgetFocused || budget === '' ? budget : Number(budget).toLocaleString()} 
+                           onFocus={() => setIsBudgetFocused(true)}
+                           onBlur={() => setIsBudgetFocused(false)}
+                           autoComplete="off" 
+                           autoCorrect="off"
+                           autoCapitalize="off"
+                           spellCheck={false}
+                           onChange={handleBudgetChange}
+                           placeholder={UserData.budget.toLocaleString()}
+                           className="w-full py-4 pl-9 pr-12 rounded-2xl border-2 border-[#E8D5D1] bg-white bg-opacity-50 text-[#3D2C2C] font-bold outline-none 
                                  focus:border-[#A98274] transition-colors"
                     />
 

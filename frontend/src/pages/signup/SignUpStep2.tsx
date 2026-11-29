@@ -23,6 +23,7 @@ interface SignUpStep2Props {
 const SignUpStep2 = ({userName, budget, profileImage, setUserName, setBudget, setProfileImage, onSubmit, onBack}:SignUpStep2Props) => {
 
     const { t } = useTranslation()
+    const [isBudgetFocused, setIsBudgetFocused] = useState(false)
     const [error, seterror] = useState('')
     // const [currency, setCurrency] = useState('JPY')
     const options = [
@@ -95,7 +96,11 @@ const SignUpStep2 = ({userName, budget, profileImage, setUserName, setBudget, se
 
             <div className="relative">
                 <span className="absolute right-0 text-s text-[#B89090]">{t('signup.monthlyBudgetOptional')}</span>
-                <Input type="text" label={t('signup.monthlyBudgetLabel')} placeholder='300,000' value={budget === '' ? '' : Number(budget).toLocaleString()} onChange={(e)=>{
+                <Input type="text" inputMode="numeric" label={t('signup.monthlyBudgetLabel')} placeholder='300,000' 
+                       value={isBudgetFocused || budget === '' ? budget : Number(budget).toLocaleString()} 
+                       onFocus={() => setIsBudgetFocused(true)}
+                       onBlur={() => setIsBudgetFocused(false)}
+                       onChange={(e)=>{
                     const raw = e.target.value.replaceAll(',','')
                     if(/^\d*$/.test(raw)) 
                         return setBudget(raw)

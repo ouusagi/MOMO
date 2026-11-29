@@ -30,6 +30,8 @@ const EnterDirectly = () => {
     const { mutate: createExpense } = useCreateExpenses()
     const { t } = useTranslation()
 
+    const [isAmountFocused, setIsAmountFocused] = useState(false)
+
     const cameraInputRef = useRef<HTMLInputElement>(null)
     const albumInputRef = useRef<HTMLInputElement>(null)
     const [isOCRLoading, setIsOCRLoading] = useState(false)
@@ -116,13 +118,22 @@ const EnterDirectly = () => {
                 <div className='bg-white bg-opacity-60 rounded-3xl p-2 flex flex-col items-center gap-1'>
                     <span className='text-[#B89090] text-sm'>{t('enterDirectly.amountLabel')}</span>
                     <div className='flex items-center gap-1'>
-                        <input type='text' value={amount === '' ? '' : Number(amount).toLocaleString()}
-                            onChange={(e) => {
+                        <input 
+                        type='text'
+                        inputMode='numeric'
+                        autoComplete='off'
+                        autoCorrect='off'
+                        autoCapitalize='off'
+                        spellCheck={false} 
+                        value={isAmountFocused || amount === '' ? amount : Number(amount).toLocaleString()}
+                        onFocus={() => setIsAmountFocused(true)}
+                        onBlur={() => setIsAmountFocused(false)}
+                        onChange={(e) => {
                                 const raw = e.target.value.replaceAll(',', '')
                                 if (/^\d*$/.test(raw)) setAmount(raw)
                             }}
-                            placeholder='0'
-                            className='text-3xl font-bold text-[#F47560] bg-transparent outline-none text-center w-48'
+                        placeholder='0'
+                        className='text-3xl font-bold text-[#F47560] bg-transparent outline-none text-center w-48'
                         />
                         {amount !== '' && (<span className="text-3xl font-bold text-[#F47560] ml-1">{t('signup.currency')}</span>)}
                     </div>
