@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 
-	// "github.com/joho/godotenv"
+	"github.com/joho/godotenv"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
@@ -13,10 +13,9 @@ import (
 var DB *gorm.DB
 
 func ConnectDB() {
-	// err := godotenv.Load()
-	// if err != nil {
-	// 	log.Fatal(".env 파일 로드 실패")
-	// }
+	if err := godotenv.Load(); err != nil {
+		log.Println(".env 파일 없음: 시스템 환경변수 사용")
+	}
 
 	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s",
 		os.Getenv("DB_HOST"),

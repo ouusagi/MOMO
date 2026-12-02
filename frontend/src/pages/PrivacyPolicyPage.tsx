@@ -1,4 +1,3 @@
-
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -40,10 +39,12 @@ const PrivacyPolicyPage = () => {
 
   return (
     <div className="min-h-screen bg-[#FFF9F6] px-5 py-10">
-        <button onClick={() => navigate(-1)}
-        className="mb-6 flex items-center gap-2 text-sm font-medium text-[#5A2D2A]"
-        >← 
-        </button>
+      <button
+        onClick={() => navigate(-1)}
+        className="mb-6 mt-6 flex items-center gap-2 text-sm font-medium text-[#5A2D2A]"
+      >
+        ←
+      </button>
       <main className="mx-auto max-w-3xl">
         <header className="mb-10">
           <h1 className="text-2xl font-bold text-[#3D2C2C]">
@@ -66,9 +67,7 @@ const PrivacyPolicyPage = () => {
 
             return (
               <section key={section}>
-                <h2 className="text-base font-bold text-[#3D2C2C]">
-                  {title}
-                </h2>
+                <h2 className="text-base font-bold text-[#3D2C2C]">{title}</h2>
 
                 {section === "collection" && (
                   <>
@@ -111,6 +110,12 @@ const PrivacyPolicyPage = () => {
                   </>
                 )}
 
+                {section === "outsourcing" && (
+                  <p className="mt-3 text-sm leading-7 text-[#5A2D2A]">
+                    {t(`${baseKey}.description`)}
+                  </p>
+                )}
+
                 {section !== "collection" &&
                   renderContent(`${baseKey}.content`)}
               </section>
@@ -119,9 +124,7 @@ const PrivacyPolicyPage = () => {
         </div>
 
         <footer className="mt-12 border-t border-[#FFD9CE] pt-6">
-          <p className="text-center text-xs text-[#B89090]">
-            MOMO
-          </p>
+          <p className="text-center text-xs text-[#B89090]">MOMO</p>
         </footer>
       </main>
     </div>

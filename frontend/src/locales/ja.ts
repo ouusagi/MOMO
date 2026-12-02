@@ -51,6 +51,9 @@ const ja = {
     termsClose: "閉じる",
     marketingAgreement: "(選択) マーケティング情報受信に同意します",
 
+    privacyAgreement: "(必須) 個人情報保護方針を確認しました",
+    errorPrivacyRequired: "個人情報保護方針をご確認ください",
+
     // ボタン・ログイン案内
     nextButton: "次へ →",
     loginPrompt: "すでにアカウントをお持ちですか？",
@@ -79,7 +82,7 @@ const ja = {
       {
         title: "第3条（個人情報の取扱いおよび端末の権限）",
         content:
-          "当社は、サービスの提供に必要な範囲で、利用者の個人情報を取り扱います。利用者は、レシートのOCR機能を利用するために、カメラまたは写真ライブラリへのアクセスを許可することができます。これらの権限は、レシートの撮影または選択、および支出情報の認識を目的として使用されます。レシート画像は利用者の端末内でOCR処理され、OCR処理のために当社のサーバーへ送信されることはありません。利用者は端末の設定からこれらの権限を変更することができます。なお、権限を許可しない場合、当該機能の一部をご利用いただけないことがあります。",
+          "当サービスは、サービスの提供に必要な範囲で利用者の個人情報を取り扱います。利用者は、レシートOCR機能を利用するために、カメラまたは写真ライブラリへのアクセスを許可することができます。当該権限は、レシートの撮影または選択、および支出情報の認識のために使用されます。OCR機能の利用時には、レシート画像が当サービスのサーバーを経由してGoogle Cloud Vision APIに送信され、文字認識を目的として処理されます。当サービスは、OCR処理のために送信されたレシート画像を別途永続的に保存することはありません。個人情報の取り扱いに関する詳細は、プライバシーポリシーをご確認ください。利用者は端末の設定からアクセス権限を変更することができ、権限を許可しない場合は、一部の機能の利用が制限されることがあります。",
       },
       {
         title: "第4条（禁止事項）",
@@ -169,14 +172,14 @@ const ja = {
 
     // カテゴリー
     categories: {
-    food: '食費',
-    cafe: 'カフェ',
-    transport: '交通',
-    shopping: '買い物',
-    rent: '家賃',
-    medicine: '医薬品',
-    hobby: '趣味',
-    other: 'その他',
+      food: "食費",
+      cafe: "カフェ",
+      transport: "交通",
+      shopping: "買い物",
+      rent: "家賃",
+      medicine: "医薬品",
+      hobby: "趣味",
+      other: "その他",
     },
 
     // 支出グラフ
@@ -192,8 +195,8 @@ const ja = {
     loading: "読み込み中...",
     error: "エラーが発生しました",
 
-    budgetUsage: '予算{{budget}}円のうち{{percent}}%を使用！',
-    budgetNotSet: '予算を設定してください',
+    budgetUsage: "予算{{budget}}円のうち{{percent}}%を使用！",
+    budgetNotSet: "予算を設定してください",
   },
 
   enterDirectly: {
@@ -241,29 +244,29 @@ const ja = {
     ocrAccuracyNotice:
       "認識結果が正確でない場合があります。\n内容をご確認ください。",
 
-    consumptionRecordTitle: '消費の記録を追加',
-    consumptionRecordDescription: 'そのときの感情を記録しましょう！',
-    recordSelected: '記録済み',
+    consumptionRecordTitle: "消費の記録を追加",
+    consumptionRecordDescription: "そのときの感情を記録しましょう！",
+    recordSelected: "記録済み",
 
-    consumptionTypeTitle: '消費タイプ',
-    consumptionEmotionTitle: '消費したときの感情',
-    optional: '（任意）',
+    consumptionTypeTitle: "消費タイプ",
+    consumptionEmotionTitle: "消費したときの感情",
+    optional: "（任意）",
 
-  consumptionTypes: {
-    mood: '気分転換',
-    impulse: '衝動買い',
-    necessary: '必要な買い物',
-    reward: '自分へのご褒美',
-  },
+    consumptionTypes: {
+      mood: "気分転換",
+      impulse: "衝動買い",
+      necessary: "必要な買い物",
+      reward: "自分へのご褒美",
+    },
 
-  consumptionEmotions: {
-    happy: '幸せ',
-    satisfied: '満足',
-    relaxed: 'リラックス',
-    excited: 'ワクワク',
-    sad: '悲しい',
-    stressed: 'ストレス',
-  },
+    consumptionEmotions: {
+      happy: "幸せ",
+      satisfied: "満足",
+      relaxed: "リラックス",
+      excited: "ワクワク",
+      sad: "悲しい",
+      stressed: "ストレス",
+    },
   },
 
   transactions: {
@@ -337,8 +340,8 @@ const ja = {
     emptyMessage: "新しいお知らせが届くとここに表示されます",
 
     budgetExceeded: {
-    title: "予算超過のお知らせ",
-    message: "今月の予算を超過しました。 \n 使いすぎには注意しましょう！",
+      title: "予算超過のお知らせ",
+      message: "今月の予算を超過しました。 \n 使いすぎには注意しましょう！",
     },
   },
 
@@ -389,8 +392,7 @@ const ja = {
     security: "セキュリティ",
     changePassword: "パスワード変更",
     passwordChangeTitle: "パスワード変更",
-    passwordChangeDescriptions:
-      "すべての項目を入力してください",
+    passwordChangeDescriptions: "すべての項目を入力してください",
     passwordChangeDescription:
       "現在のパスワードと新しいパスワードを入力してください",
     passwordChangeInputPlaceholder1: "現在のパスワード",
@@ -450,40 +452,41 @@ const ja = {
     loading: "読み込み中...",
     error: "エラーが発生しました",
     noExpenseData: "支出データがありません",
-    retrospective: '振り返り',
+    retrospective: "振り返り",
   },
 
   retrospective: {
-    thisMonthYou: '今月のあなたは...',
-    mostSpent: 'への支出が最も多かったです！',
-    typeDescription: '{{type}}に使った金額は、消費タイプを記録した支出の{{percent}}%を占めています。',
+    thisMonthYou: "今月のあなたは...",
+    mostSpent: "への支出が最も多かったです！",
+    typeDescription:
+      "{{type}}に使った金額は、消費タイプを記録した支出の{{percent}}%を占めています。",
 
-    typeAnalysis: '消費タイプ別分析',
-    emotionAnalysis: '消費感情の分析',
-    thisMonth: '今月',
+    typeAnalysis: "消費タイプ別分析",
+    emotionAnalysis: "消費感情の分析",
+    thisMonth: "今月",
 
-    momoMessageTitle: 'MOMOからのひとこと',
-    momoMessage: '今月は「{{type}}」への支出が最も多く、「{{emotion}}」という感情が一番多く記録されました。来月も自分だけの消費ストーリーを残してみましょう！',
-    momoEmptyMessage: 'まだ消費の記録が少ないようです。支出するときに消費タイプや感情も一緒に記録してみましょう！',
+    momoMessageTitle: "MOMOからのひとこと",
+    momoMessage:
+      "今月は「{{type}}」への支出が最も多く、「{{emotion}}」という感情が一番多く記録されました。来月も自分だけの消費ストーリーを残してみましょう！",
+    momoEmptyMessage:
+      "まだ消費の記録が少ないようです。支出するときに消費タイプや感情も一緒に記録してみましょう！",
 
-    noTypeData: 'まだ消費タイプの記録がありません。',
-    noData: '記録なし',
-},
+    noTypeData: "まだ消費タイプの記録がありません。",
+    noData: "記録なし",
+  },
 
-
-    privacyPolicy: {
+  privacyPolicy: {
     title: "MOMO 個人情報保護方針",
-    effectiveDate: "施行日：2026年10月31日",
+    effectiveDate: "施行日：2026年12月03日",
 
     introduction:
       "MOMO（以下「本サービス」）は、利用者の個人情報を大切にし、関連法令に従って適切に取り扱い、保護するよう努めます。",
 
-            labels: {
+    labels: {
       data: "取得項目：",
       purpose: "利用目的：",
-      },
+    },
     sections: {
-
       operator: {
         title: "1. 個人情報取扱事業者に関する情報",
         content: [
@@ -511,8 +514,8 @@ const ja = {
           },
           {
             category: "支出情報",
-            data: "支出のタイトル、金額、カテゴリー、メモ、支出日",
-            purpose: "支出の記録および統計・グラフの提供",
+            data: "支出タイトル、金額、カテゴリー、メモ、支出日、消費タイプ、消費時の感情",
+            purpose: "支出記録、統計・グラフおよび消費の振り返り機能の提供",
           },
           {
             category: "通知情報",
@@ -524,6 +527,11 @@ const ja = {
             data: "IPアドレス、アクセス日時、リクエストパス、リクエスト方法、レスポンスステータスなど",
             purpose: "サービスの運営、エラー確認およびセキュリティ管理",
           },
+          {
+            category: "OCR処理情報（任意）",
+            data: "レシート画像および画像に含まれる情報、OCR認識結果",
+            purpose: "レシートの文字認識および支出情報の自動入力",
+          },
         ],
       },
 
@@ -533,27 +541,34 @@ const ja = {
           "会員情報、プロフィール画像、支出情報および通知情報は、アカウントの削除時に削除します。",
           "サービスの運営およびセキュリティ管理のために自動生成されるアクセスログは、運営、エラー確認およびセキュリティ管理に必要な範囲で保管し、保管目的を達成した後に削除します。現在、日数単位で定めた固定の保管期間はありません。",
           "関連法令により個人情報の保存が必要な場合は、当該法令で定められた期間、保管します。",
+          "OCR処理のために送信されたレシート画像およびOCR認識結果は、MOMOのサーバーに別途永続的に保存されることはありません。利用者が保存を選択した支出情報は、退会時または利用者が削除するまで保管されます。",
         ],
       },
 
       thirdParty: {
         title: "4. 個人情報の第三者提供",
         content: [
-          "MOMOは、利用者の個人情報を原則として第三者に提供しません。",
-          "ただし、法令に基づく場合、または捜査機関などの関係機関から適法な要請があった場合は、関連法令に従って提供することがあります。",
+          "MOMOは、原則として利用者の個人情報を第三者の独自の利用目的のために提供することはありません。",
+          "ただし、法令に基づく場合や捜査機関などの関係機関から適法な要請があった場合には、関連法令に従って提供することがあります。",
+          "サービス提供に伴う個人情報の取り扱いの委託については、第5項に記載します。",
         ],
       },
 
       outsourcing: {
         title: "5. 個人情報の取扱いの委託およびインフラの利用",
         description:
-          "MOMOは、サービスの運営のためにAmazon Web Services（AWS）のEC2クラウドサーバーを利用しています。",
+          "MOMOは、サービスの運営およびOCR機能の提供のため、以下の外部クラウドサービスを利用します。",
         content: [
           "サービス提供者：Amazon Web Services（AWS）",
           "利用サービス：Amazon EC2",
-          "利用目的：サービスサーバーおよびデータベースの運営",
+          "利用目的：サービスサーバーおよびデータベースの運用",
           "データ保存リージョン：アジアパシフィック（ソウル、ap-northeast-2）",
-          "会員情報、支出情報、通知情報およびプロフィール画像は、当該サーバーのデータベースおよびストレージを通じて管理されます。",
+          "会員情報、支出情報、通知情報およびプロフィール画像は、当該サーバーのデータベースおよびストレージで管理されます。",
+
+          "サービス提供者：Google Cloud",
+          "利用サービス：Google Cloud Vision API",
+          "利用目的：レシート画像の文字認識",
+          "処理項目：利用者がOCR機能を通じて送信したレシート画像および画像に含まれる情報",
         ],
       },
 
@@ -579,11 +594,12 @@ const ja = {
       },
 
       ocr: {
-        title: "8. OCR機能およびレシート画像の取扱い",
+        title: "8. OCR機能とレシート画像の取り扱い",
         content: [
-          "MOMOは、レシートの内容を読み取るためにTesseract.jsを利用したOCR機能を提供しています。",
-          "OCR処理は利用者の端末内で行われ、OCR処理のためにレシート画像そのものがMOMOのサーバーへ送信されることはありません。",
-          "利用者がOCRの認識結果を確認し、支出情報として保存することを選択した場合、保存対象として選択された支出情報はサービスサーバーへ送信され、保管されます。",
+          "MOMOは、レシートの内容を認識するために、Google Cloud Vision APIを利用したOCR機能を提供します。",
+          "利用者がOCR機能を使用する場合、レシート画像はMOMOのサーバーを経由してGoogle Cloud Vision APIに送信され、レシートの文字認識および支出情報の抽出を目的として処理されます。",
+          "MOMOは、OCR処理のために送信されたレシート画像をサービスのサーバーに別途保存することはありません。",
+          "利用者がOCRの結果を確認し、支出情報として保存する場合、保存を選択した支出情報はサービスのサーバーに送信され、保管されます。",
         ],
       },
 

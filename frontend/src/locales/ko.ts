@@ -23,7 +23,7 @@ const ko = {
   },
 
   signin: {
-    signinError: "사용자 ID 혹은 비밀번호가 일치하지 않습니다."
+    signinError: "사용자 ID 혹은 비밀번호가 일치하지 않습니다.",
   },
 
   signup: {
@@ -51,6 +51,9 @@ const ko = {
     termsClose: "닫기",
     marketingAgreement: "(선택) 마케팅 정보 수신에 동의합니다",
 
+    privacyAgreement: "(필수) 개인정보 처리방침을 확인했습니다",
+    errorPrivacyRequired: "개인정보 처리방침을 확인해 주세요",
+
     // 버튼 및 로그인 안내
     nextButton: "다음 →",
     loginPrompt: "이미 계정이 있으신가요?",
@@ -68,8 +71,7 @@ const ko = {
     terms: [
       {
         title: "제1조 (목적)",
-        content:
-          "본 약관은 MOMO(이하 '서비스')의 이용 조건을 정하는 것입니다.",
+        content: "본 약관은 MOMO(이하 '서비스')의 이용 조건을 정하는 것입니다.",
       },
       {
         title: "제2조 (이용 등록)",
@@ -79,7 +81,7 @@ const ko = {
       {
         title: "제3조 (개인정보 처리 및 기기 권한)",
         content:
-          "당사는 이용자의 개인정보를 서비스 제공에 필요한 범위에서 처리합니다. 이용자는 영수증 OCR 기능을 이용하기 위해 카메라 또는 사진 앨범 접근 권한을 허용할 수 있습니다. 해당 권한은 영수증 촬영 또는 선택 및 지출 정보 인식을 위해 사용됩니다. 영수증 이미지는 이용자의 기기 내부에서 OCR 처리되며, OCR 처리를 위해 당사 서버로 전송되지 않습니다. 이용자는 기기 설정에서 권한을 변경할 수 있으며, 권한을 허용하지 않을 경우 해당 기능의 일부 이용이 제한될 수 있습니다.",
+          "당사는 이용자의 개인정보를 서비스 제공에 필요한 범위에서 처리합니다. 이용자는 영수증 OCR 기능을 이용하기 위해 카메라 또는 사진 앨범 접근 권한을 허용할 수 있습니다. 해당 권한은 영수증 촬영 또는 선택 및 지출 정보 인식을 위해 사용됩니다. OCR 기능 이용 시 영수증 이미지는 당사 서버를 거쳐 Google Cloud Vision API로 전송되어 문자 인식 목적으로 처리됩니다. 당사는 OCR 처리를 위해 전송된 영수증 이미지를 별도로 영구 저장하지 않습니다. 개인정보 처리에 관한 자세한 사항은 개인정보 처리방침을 참고해 주세요. 이용자는 기기 설정에서 권한을 변경할 수 있으며, 권한을 허용하지 않을 경우 해당 기능의 일부 이용이 제한될 수 있습니다.",
       },
       {
         title: "제4조 (금지 사항)",
@@ -169,14 +171,14 @@ const ko = {
 
     // 카테고리
     categories: {
-    food: '식비',
-    cafe: '카페',
-    transport: '교통',
-    shopping: '쇼핑',
-    rent: '월세',
-    medicine: '의약품',
-    hobby: '취미',
-    other: '기타',
+      food: "식비",
+      cafe: "카페",
+      transport: "교통",
+      shopping: "쇼핑",
+      rent: "월세",
+      medicine: "의약품",
+      hobby: "취미",
+      other: "기타",
     },
 
     // 지출 그래프
@@ -192,8 +194,8 @@ const ko = {
     loading: "불러오는 중...",
     error: "오류가 발생했습니다",
 
-    budgetUsage: '예산 {{budget}}원 중 {{percent}}% 사용 !',
-    budgetNotSet: '예산을 설정해 주세요',
+    budgetUsage: "예산 {{budget}}원 중 {{percent}}% 사용 !",
+    budgetNotSet: "예산을 설정해 주세요",
   },
 
   enterDirectly: {
@@ -241,29 +243,29 @@ const ko = {
     ocrAccuracyNotice:
       "인식 결과가 정확하지 않을 수 있습니다.\n내용을 확인해 주세요.",
 
-  consumptionRecordTitle: '소비 기록 추가',
-  consumptionRecordDescription: '소비 이유와 당시 감정을 기록해 보세요.',
-  recordSelected: '기록됨',
+    consumptionRecordTitle: "소비 기록 추가",
+    consumptionRecordDescription: "소비 이유와 당시 감정을 기록해 보세요.",
+    recordSelected: "기록됨",
 
-  consumptionTypeTitle: '소비 유형',
-  consumptionEmotionTitle: '소비 당시 감정',
-  optional: '(선택)',
+    consumptionTypeTitle: "소비 유형",
+    consumptionEmotionTitle: "소비 당시 감정",
+    optional: "(선택)",
 
-  consumptionTypes: {
-    mood: '기분 전환',
-    impulse: '충동 구매',
-    necessary: '필요한 소비',
-    reward: '나를 위한 보상',
-  },
+    consumptionTypes: {
+      mood: "기분 전환",
+      impulse: "충동 구매",
+      necessary: "필요한 소비",
+      reward: "나를 위한 보상",
+    },
 
-  consumptionEmotions: {
-    happy: '행복함',
-    satisfied: '만족스러움',
-    relaxed: '편안함',
-    excited: '설렘',
-    sad: '우울함',
-    stressed: '스트레스',
-  },
+    consumptionEmotions: {
+      happy: "행복함",
+      satisfied: "만족스러움",
+      relaxed: "편안함",
+      excited: "설렘",
+      sad: "우울함",
+      stressed: "스트레스",
+    },
   },
 
   transactions: {
@@ -337,9 +339,10 @@ const ko = {
     emptyMessage: "새로운 알림이 도착하면 여기에 표시됩니다",
 
     budgetExceeded: {
-    title: "예산 초과 알림",
-    message: "이번 달 예산을 초과했습니다.\n과도한 지출이 되지 않도록 주의해요 !",
-  },
+      title: "예산 초과 알림",
+      message:
+        "이번 달 예산을 초과했습니다.\n과도한 지출이 되지 않도록 주의해요 !",
+    },
   },
 
   myPage: {
@@ -448,41 +451,41 @@ const ko = {
     loading: "불러오는 중...",
     error: "오류가 발생했습니다",
     noExpenseData: "지출 데이터가 없습니다",
-    retrospective: '회고',
+    retrospective: "회고",
   },
 
   retrospective: {
-    thisMonthYou: '이번 달, 당신은...',
-    mostSpent: '소비가 가장 많았어요!',
-    typeDescription: '{{type}}에 사용한 금액이 기록된 소비 유형 지출의 {{percent}}%를 차지했어요.',
+    thisMonthYou: "이번 달, 당신은...",
+    mostSpent: "소비가 가장 많았어요!",
+    typeDescription:
+      "{{type}}에 사용한 금액이 기록된 소비 유형 지출의 {{percent}}%를 차지했어요.",
 
-    typeAnalysis: '소비 유형별 분석',
-    emotionAnalysis: '소비 감정 분석',
-    thisMonth: '이번 달',
+    typeAnalysis: "소비 유형별 분석",
+    emotionAnalysis: "소비 감정 분석",
+    thisMonth: "이번 달",
 
-    momoMessageTitle: 'MOMO의 한마디',
-    momoMessage: '이번 달에는 {{type}} 소비가 가장 많았고, {{emotion}} 감정이 가장 자주 기록되었어요. 다음 달에는 조금 더 여유로운 소비를 해볼까요?',
-    momoEmptyMessage: '아직 소비 기록이 부족해요. 지출할 때 소비 유형과 감정을 함께 기록해 보세요!',
+    momoMessageTitle: "MOMO의 한마디",
+    momoMessage:
+      "이번 달에는 {{type}} 소비가 가장 많았고, {{emotion}} 감정이 가장 자주 기록되었어요. 다음 달에는 조금 더 여유로운 소비를 해볼까요?",
+    momoEmptyMessage:
+      "아직 소비 기록이 부족해요. 지출할 때 소비 유형과 감정을 함께 기록해 보세요!",
 
-    noTypeData: '아직 기록된 소비 유형이 없어요.',
-    noData: '기록 없음',
-},
-
+    noTypeData: "아직 기록된 소비 유형이 없어요.",
+    noData: "기록 없음",
+  },
 
   privacyPolicy: {
     title: "MOMO 개인정보 처리방침",
-    effectiveDate: "시행일: 2026년 10월 31일",
+    effectiveDate: "시행일: 2026년 12월 03일",
 
     introduction:
       "MOMO(이하 '서비스')는 이용자의 개인정보를 소중하게 생각하며, 관련 법령에 따라 개인정보를 처리하고 보호하기 위해 노력합니다.",
 
-
-            labels: {
+    labels: {
       data: "수집 항목:",
       purpose: "이용 목적:",
-      },
+    },
     sections: {
-
       operator: {
         title: "1. 개인정보 처리자 정보",
         content: [
@@ -510,8 +513,8 @@ const ko = {
           },
           {
             category: "지출 정보",
-            data: "지출 제목, 금액, 카테고리, 메모, 지출 날짜",
-            purpose: "지출 기록 및 통계·그래프 제공",
+            data: "지출 제목, 금액, 카테고리, 메모, 지출 날짜, 소비 유형, 소비 감정",
+            purpose: "지출 기록 및 통계·그래프·소비 회고 제공",
           },
           {
             category: "알림 정보",
@@ -523,6 +526,11 @@ const ko = {
             data: "IP 주소, 접속 시각, 요청 경로, 요청 방식, 응답 상태 등",
             purpose: "서비스 운영, 오류 확인 및 보안 관리",
           },
+          {
+            category: "OCR 처리 정보 (선택)",
+            data: "영수증 이미지 및 이미지에 포함된 정보, OCR 인식 결과",
+            purpose: "영수증 문자 인식 및 지출 정보 자동 입력",
+          },
         ],
       },
 
@@ -532,27 +540,34 @@ const ko = {
           "회원 정보, 프로필 이미지, 지출 정보 및 알림 정보는 회원 탈퇴 시 삭제합니다.",
           "서비스 운영 및 보안 목적으로 자동 생성되는 접속 로그는 서비스 운영, 오류 확인 및 보안 관리에 필요한 범위에서 보관하며, 보관 목적이 달성되면 파기합니다. 현재 별도로 정해진 일수 단위의 보관 기간은 없습니다.",
           "관계 법령에 따라 개인정보를 보존해야 하는 경우에는 해당 법령에서 정한 기간 동안 보관합니다.",
+          "OCR 처리를 위해 전송된 영수증 이미지 및 OCR 인식 결과는 MOMO 서버에 별도로 영구 저장하지 않습니다. 이용자가 저장을 선택한 지출 정보는 회원 탈퇴 시까지 또는 이용자가 삭제할 때까지 보관합니다.",
         ],
       },
 
       thirdParty: {
         title: "4. 개인정보의 제3자 제공",
         content: [
-          "MOMO는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다.",
+          "MOMO는 이용자의 개인정보를 원칙적으로 제3자의 독립적인 이용 목적으로 제공하지 않습니다.",
           "다만 법령에 근거가 있거나 수사기관 등 관계 기관의 적법한 요청이 있는 경우에는 관련 법령에 따라 제공할 수 있습니다.",
+          "서비스 제공을 위한 개인정보 처리업무의 위탁에 관한 사항은 제5항에서 안내합니다.",
         ],
       },
 
       outsourcing: {
         title: "5. 개인정보 처리업무의 위탁 및 인프라 이용",
         description:
-          "MOMO는 서비스 운영을 위해 Amazon Web Services(AWS)의 EC2 클라우드 서버를 이용합니다.",
+          "MOMO는 서비스 운영 및 OCR 기능 제공을 위해 다음과 같은 외부 클라우드 서비스를 이용합니다.",
         content: [
           "서비스 제공자: Amazon Web Services(AWS)",
           "이용 서비스: Amazon EC2",
           "이용 목적: 서비스 서버 및 데이터베이스 운영",
           "데이터 저장 리전: 아시아 태평양(서울, ap-northeast-2)",
           "회원 정보, 지출 정보, 알림 정보 및 프로필 이미지는 해당 서버의 데이터베이스와 저장 공간을 통해 관리됩니다.",
+
+          "서비스 제공자: Google Cloud",
+          "이용 서비스: Google Cloud Vision API",
+          "이용 목적: 영수증 이미지의 문자 인식",
+          "처리 항목: 이용자가 OCR 기능을 통해 전송한 영수증 이미지 및 이미지에 포함된 정보",
         ],
       },
 
@@ -580,8 +595,9 @@ const ko = {
       ocr: {
         title: "8. OCR 기능과 영수증 이미지 처리",
         content: [
-          "MOMO는 영수증 내용을 인식하기 위해 Tesseract.js 기반 OCR 기능을 제공합니다.",
-          "OCR 처리는 이용자의 기기에서 수행되며, 영수증 이미지 자체는 OCR 처리를 위해 MOMO 서버로 전송되지 않습니다.",
+          "MOMO는 영수증 내용을 인식하기 위해 Google Cloud Vision API 기반 OCR 기능을 제공합니다.",
+          "이용자가 OCR 기능을 사용하는 경우, 영수증 이미지는 MOMO 서버를 거쳐 Google Cloud Vision API로 전송되며, 영수증의 문자 인식 및 지출 정보 추출을 목적으로 처리됩니다.",
+          "MOMO는 OCR 처리를 위해 전송된 영수증 이미지를 서비스 서버에 별도로 저장하지 않습니다.",
           "이용자가 OCR 결과를 확인하고 지출 정보로 저장하는 경우, 저장을 선택한 지출 정보는 서비스 서버로 전송되어 보관됩니다.",
         ],
       },
@@ -622,9 +638,6 @@ const ko = {
       },
     },
   },
-
-
-
 };
 
 export default ko;

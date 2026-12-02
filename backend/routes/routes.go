@@ -42,6 +42,8 @@ func SetupRouter() *gin.Engine {
 
 		auth.DELETE("/expenses/:id", controllers.DeleteExpense)
 		auth.DELETE("/user", controllers.DeleteUser)
+
+		auth.POST("/ocr", controllers.AnalyzeReceipt)
 	}
 
 	return r
